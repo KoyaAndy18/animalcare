@@ -1,0 +1,21 @@
+{
+    "name": "animalcare/website",
+    "description": "Animal Care Website with PHP Slim & Authentication",
+    "type": "project",
+    "require": {
+        "slim/slim": "^4.11",
+        "slim/psr7": "^1.6",
+        "php-di/php-di": "^7.0",
+        "delight-im/auth": "^8.3",
+        "delight-im/db": "^1.0",
+        "delight-im/cookie": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "AnimalCare\\": "src/"
+        }
+    },
+    "config": {
+        "platform-check": false
+    }
+}
