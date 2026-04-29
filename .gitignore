@@ -1,0 +1,16 @@
+# SSH keys
+*.key
+*.pem
+*.pub
+id_*
+
+# Environment files
+.env
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
