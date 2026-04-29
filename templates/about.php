@@ -26,6 +26,13 @@ if (($page ?? '') === 'contact') {
                 <h3 class="card-title mb-4">Get in Touch</h3>
                 <p class="card-text">Have questions about our products or need pet care advice? We're here to help!</p>
                 
+                <?php if (!empty($success)): ?>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle"></i> <?= htmlspecialchars($success) ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <?php endif; ?>
+                
                 <form method="POST" action="/contact" class="mt-4">
                     <div class="row">
                         <div class="col-md-6 mb-3">

@@ -5,17 +5,16 @@ use Delight\Auth\Auth;
 use Delight\Db\PdoDsn;
 
 return [
-    // MySQL database configuration
-    'db.dsn' => 'mysql:host=localhost;dbname=animalcare;charset=utf8mb4',
-    'db.username' => 'root',
-    'db.password' => '',
+    // SQLite database configuration (from .env)
+    'db.driver' => $_ENV['DB_DRIVER'] ?? 'sqlite',
+    'db.path' => __DIR__ . '/../' . ($_ENV['DB_PATH'] ?? 'data/database.sqlite'),
     
     // Auth service
     Auth::class => function ($container) {
-        $dsn = $container->get('db.dsn');
-        $username = $container->get('db.username');
-        $password = $container->get('db.password');
-        $dbConnection = new PdoDsn($dsn, $username, $password);
+        $driver = $container->get('db.driver');
+        $path = $container->get('db.path');
+        $dsn = $driver . ':' . $path;
+        $dbConnection = new PdoDsn($dsn);
         return new Auth($dbConnection);
     },
     
